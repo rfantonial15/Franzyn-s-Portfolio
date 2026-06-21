@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="1000" fill="#6d1116" />
+  <rect x="24" y="24" width="752" height="952" fill="none" stroke="#f8f0cf" stroke-opacity="0.35" />
+  <g fill="none" stroke="#c39433" stroke-width="3">
+    <rect x="320" y="430" width="160" height="120" rx="10" />
+    <circle cx="400" cy="490" r="34" />
+    <path d="M352 430l18-26h60l18 26" />
+  </g>
+  <text x="400" y="610" text-anchor="middle" fill="#f8f0cf" font-family="Georgia, serif" font-style="italic" font-size="34">Add your photo</text>
+  <text x="400" y="648" text-anchor="middle" fill="#f8f0cf" fill-opacity="0.6" font-family="Montserrat, Arial, sans-serif" font-size="17" letter-spacing="2">public / photos</text>
+</svg>

@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+    @apply transition-colors duration-500;
+  }
+
+  /* Light mode surface */
+  html:not(.dark) body {
+    @apply bg-cream text-ink;
+  }
+
+  ::selection {
+    @apply bg-terra text-cream;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink;
+  }
+  html:not(.dark) ::-webkit-scrollbar-track {
+    @apply bg-cream;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stone-600 rounded-full;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-terra;
+    background-clip: content-box;
+  }
+
+  /* Focus visibility for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-terra ring-offset-2 ring-offset-ink;
+  }
+  html:not(.dark) :focus-visible {
+    @apply ring-offset-cream;
+  }
+}
+
+@layer components {
+  /* Section shell — consistent, generous whitespace */
+  .section {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Eyebrow label — all-caps, wide tracking */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-widest text-terra;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-terra;
+  }
+
+  /* Big display headings — high-contrast italic serif (Playfair) */
+  .display {
+    @apply font-display font-medium italic leading-[1.02] tracking-tightest;
+  }
+
+  /* The flowing script word ("Creative") */
+  .script {
+    @apply font-script font-normal not-italic leading-none;
+  }
+
+  /* Primary button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium transition-all duration-300 ease-out-expo;
+  }
+  .btn-primary {
+    @apply btn bg-terra font-semibold text-ink hover:bg-terra-light hover:-translate-y-0.5 hover:shadow-lg hover:shadow-terra/25;
+  }
+  .btn-ghost {
+    @apply btn border border-stone-600/60 text-current hover:border-terra hover:text-terra hover:-translate-y-0.5;
+  }
+
+  /* Card surface that adapts to theme */
+  .surface {
+    @apply bg-ink-soft border border-white/5;
+  }
+  html:not(.dark) .surface {
+    @apply bg-white border-ink/5 shadow-sm;
+  }
+
+  /* Hairline divider */
+  .hairline {
+    @apply h-px w-full bg-current opacity-10;
+  }
+
+  /* Link with animated underline */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-terra transition-all duration-300 ease-out-expo;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .grain {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px
+    );
+    background-size: 3px 3px;
+  }
+}
