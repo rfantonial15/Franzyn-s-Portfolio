@@ -69,7 +69,7 @@ export default function Hero() {
               </div>
               <div className="text-center sm:text-right">
                 <p className="font-sans text-[10px] uppercase tracking-widest text-cream/70">
-                  Website
+                  Email
                 </p>
                 <a
                   href={`mailto:${site.email}`}

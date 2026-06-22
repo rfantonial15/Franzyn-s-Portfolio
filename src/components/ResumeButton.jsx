@@ -21,13 +21,13 @@ export default function ResumeButton({ variant = 'ghost', className = '' }) {
         rel="noreferrer"
         className={`${base} ${className}`}
       >
-        <DocIcon /> View résumé
+        <DocIcon /> View resume
       </a>
       <a
         href={site.resumeUrl}
         download
-        aria-label="Download résumé (PDF)"
-        title="Download résumé (PDF)"
+        aria-label="Download resume (PDF)"
+        title="Download resume (PDF)"
         className={`${base} ${className} !px-3.5`}
       >
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>

@@ -1,14 +1,24 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import Lightbox from './Lightbox.jsx'
 
 export default function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
+  const [lightboxIndex, setLightboxIndex] = useState(null)
+  // Landscape projects (e.g. thumbnails) use 16:9 gallery tiles so nothing crops.
+  const isWide = !!project?.wide
 
-  // Close on Escape + focus the close button on open
+  // Reset the lightbox whenever the open project changes (or modal closes)
+  useEffect(() => {
+    setLightboxIndex(null)
+  }, [project])
+
+  // Close on Escape + focus the close button on open.
+  // When the lightbox is open it handles Escape itself, so we ignore it here.
   useEffect(() => {
     if (!project) return
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape' && lightboxIndex === null) onClose()
     }
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
@@ -17,7 +27,7 @@ export default function ProjectModal({ project, onClose }) {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [project, onClose])
+  }, [project, onClose, lightboxIndex])
 
   return (
     <AnimatePresence>
@@ -128,14 +138,21 @@ export default function ProjectModal({ project, onClose }) {
                 </div>
               </div>
 
-              {/* Gallery */}
+              {/* Gallery — adapts to the project's image orientation */}
               <div>
                 <h3 className="eyebrow">Gallery</h3>
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div
+                  className={`mt-4 grid gap-3 ${
+                    isWide ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'
+                  }`}
+                >
                   {project.gallery.map((src, i) => (
-                    <motion.div
+                    <motion.button
+                      type="button"
                       key={src}
-                      className="overflow-hidden rounded-xl"
+                      onClick={() => setLightboxIndex(i)}
+                      aria-label={`View ${project.title} image ${i + 1} full size`}
+                      className="group/img relative block cursor-zoom-in overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terra"
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 + i * 0.08 }}
@@ -144,14 +161,31 @@ export default function ProjectModal({ project, onClose }) {
                         src={src}
                         alt={`${project.title} — view ${i + 1}`}
                         loading="lazy"
-                        className="aspect-[4/5] w-full object-cover transition-transform duration-700 hover:scale-105"
+                        className={`w-full object-cover transition-transform duration-700 group-hover/img:scale-105 ${
+                          isWide ? 'aspect-video' : 'aspect-[4/5]'
+                        }`}
                       />
-                    </motion.div>
+                      {/* zoom hint */}
+                      <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-ink/50 text-cream opacity-0 backdrop-blur transition-opacity duration-300 group-hover/img:opacity-100">
+                        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                          <circle cx="11" cy="11" r="7" />
+                          <path strokeLinecap="round" d="M21 21l-3.5-3.5M11 8v6M8 11h6" />
+                        </svg>
+                      </span>
+                    </motion.button>
                   ))}
                 </div>
               </div>
             </div>
           </motion.div>
+
+          {/* Fullscreen image viewer (above the modal) */}
+          <Lightbox
+            images={project.gallery}
+            index={lightboxIndex}
+            setIndex={setLightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+          />
         </motion.div>
       )}
     </AnimatePresence>

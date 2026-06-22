@@ -83,6 +83,7 @@ export const projects = [
     id: 'thumbnail-design',
     title: 'Thumbnail Design',
     categories: ['Thumbnail'],
+    wide: true,
     year: '2026',
     client: 'Content & YouTube work',
     role: 'Graphic Designer',
