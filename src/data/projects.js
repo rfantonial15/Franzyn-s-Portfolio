@@ -92,9 +92,9 @@ export const projects = [
     description:
       'Content and YouTube thumbnails built to earn the click — bold focal hierarchy, punchy typography, and high-contrast composition that stays legible even at small sizes. Each one balances curiosity with clarity.',
     tags: ['Thumbnail', 'Hierarchy', 'Hooks', 'Type'],
-    gallery: gallery('thumbnail', 8),
+    gallery: gallery('thumbnail', 14),
     results: [
-      { value: '8', label: 'Thumbnails' },
+      { value: '14', label: 'Thumbnails' },
       { value: '16:9', label: 'Format' },
       { value: 'Hook-led', label: 'Approach' },
     ],
