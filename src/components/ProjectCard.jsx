@@ -1,9 +1,13 @@
+import { forwardRef } from 'react'
 import { motion } from 'framer-motion'
 
 // A masonry tile. The parent uses CSS columns; each card avoids breaking.
-export default function ProjectCard({ project, onOpen, index }) {
+// forwardRef is required: AnimatePresence mode="popLayout" measures exiting
+// cards via ref — without it, filter transitions freeze mid-animation.
+const ProjectCard = forwardRef(function ProjectCard({ project, onOpen, index }, ref) {
   return (
     <motion.button
+      ref={ref}
       type="button"
       layout
       onClick={() => onOpen(project)}
@@ -56,4 +60,6 @@ export default function ProjectCard({ project, onOpen, index }) {
       </div>
     </motion.button>
   )
-}
+})
+
+export default ProjectCard

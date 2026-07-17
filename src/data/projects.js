@@ -5,6 +5,8 @@
 export const categories = [
   'All',
   'Social Media',
+  'Carousel',
+  'Grid Post',
   'Poster',
   'Typography',
   'Thumbnail',
@@ -39,6 +41,46 @@ export const projects = [
       { value: '12', label: 'Social designs' },
       { value: 'Feed', label: 'Format' },
       { value: 'Branded', label: 'System' },
+    ],
+  },
+  {
+    id: 'instagram-carousel',
+    title: 'Instagram Carousel',
+    categories: ['Carousel'],
+    year: '2026',
+    client: 'Brand & personal work',
+    role: 'Social Media Manager & Designer',
+    cover: '/work/instagram/01.jpg',
+    blurb:
+      'Swipe-worthy carousel sets that carry a story slide by slide.',
+    description:
+      'Three Instagram carousel sets, shown in slide order — each one built to hook on the first slide, hold attention through the middle, and land a clear call-to-action at the end. Consistent type, colour, and rhythm keep every set unmistakably on-brand.',
+    tags: ['Carousel', 'Storytelling', 'Feed Design', 'Branding'],
+    gallery: gallery('instagram', 14),
+    results: [
+      { value: '3', label: 'Carousel sets' },
+      { value: '14', label: 'Slides total' },
+      { value: 'Swipe', label: 'Format' },
+    ],
+  },
+  {
+    id: 'grid-post',
+    title: 'Instagram Grid Post',
+    categories: ['Grid Post'],
+    year: '2026',
+    client: 'Brand & personal work',
+    role: 'Social Media Manager & Designer',
+    cover: '/work/grid/01.jpg',
+    blurb:
+      'Cohesive grid posts designed to sit together as one seamless feed.',
+    description:
+      'Instagram grid designs — photo-collage and multi-tile posts composed so the whole profile reads as a single, curated layout at a glance. Fashion, lifestyle, and promo layouts balancing imagery, type, and negative space.',
+    tags: ['Grid Layout', 'Photo Collage', 'Feed Aesthetic', 'Branding'],
+    gallery: gallery('grid', 6),
+    results: [
+      { value: '6', label: 'Grid posts' },
+      { value: 'Feed', label: 'Canvas' },
+      { value: 'Cohesive', label: 'System' },
     ],
   },
   {
